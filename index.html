@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Machine Problem 5 - Activity 3</title>
+</head>
+     <body>
+
+    <h1>Activity 3: Sort the Entered Array</h1>
+    <label>Enter a number:</label>
+    <input type="number" id="numberInput">
+    <button onclick="addNumber()">Add Number</button>
+    <p id="Array"></p>
+    <button onclick="sortArray()">Sort Array</button>
+    <p id="beforeSorting"></p>
+    <p id="sortedArray"></p>
+    <p id="afterSorting"></p>
+
+    <script>
+
+        let numbers = [];
+
+
+        function addNumber() {
+
+            let input = document.getElementById("numberInput").value;
+
+            let number = Number(input);
+
+            numbers[numbers.length] = number;
+
+            document.getElementById("Array").innerHTML =
+                "Original Array: [" + numbers + "]";
+
+            document.getElementById("numberInput").value = "";
+        }
+
+
+        function sortArray() {
+
+            let before = "Before Sorting:<br>";
+
+
+            for (let i = 0; i < numbers.length; i++) {
+
+                before +=
+                    "Index " + i +
+                    " = Value " + numbers[i] +
+                    "<br>";
+            }
+
+            document.getElementById("beforeSorting").innerHTML =
+                before;
+
+
+            let n = numbers.length;
+
+            for (let i = 0; i < n - 1; i++) {
+
+                for (let j = 0; j < n - i - 1; j++) {
+
+                    if (numbers[j] > numbers[j + 1]) {
+
+                        let temp = numbers[j];
+
+                        numbers[j] = numbers[j + 1];
+
+                        numbers[j + 1] = temp;
+                    }
+                }
+            }
+            document.getElementById("sortedArray").innerHTML =
+                "Sorted Array: [" + numbers + "]";
+            let after = "After Sorting:<br>";
+            for (let i = 0; i < numbers.length; i++) {
+                after +=
+                    "Index " + i +
+                    " = Value " + numbers[i] +
+                    "<br>";
+            }
+            document.getElementById("afterSorting").innerHTML =
+                after;
+        }
+
+    </script>
+
+</body>
+</html>
